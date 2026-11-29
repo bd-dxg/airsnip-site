@@ -9,7 +9,9 @@ const siteUrl = process.env.SITE_URL?.replace(/\/+$/, '')
 const base = process.env.BASE ?? '/'
 
 const head: HeadConfig[] = [
+  ['link', { rel: 'icon', href: `${base}favicon.ico`, sizes: '16x16 32x32 48x48' }],
   ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+  ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png`, sizes: '180x180' }],
   ['meta', { name: 'theme-color', content: '#1b6ba6' }],
   ['meta', { property: 'og:type', content: 'website' }],
   ['meta', { property: 'og:site_name', content: 'AirSnip 轻截' }],
