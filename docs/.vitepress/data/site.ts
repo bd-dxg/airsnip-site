@@ -13,7 +13,7 @@ export interface Stat {
 }
 
 export interface Tool {
-  /** 默认按键 '1'..'6' */
+  /** 默认按键：'1'–'9' / '0'，水印为 'W' */
   key: string
   name: string
   description: string
@@ -67,6 +67,8 @@ export interface ReleaseChange {
     | 'language'
     | 'shield'
     | 'link'
+    | 'watermark'
+    | 'speed'
   title: string
   body: string
 }
@@ -97,7 +99,7 @@ export const THIRD_PARTY_URL = `${REPO_URL}/blob/main/THIRD-PARTY.md`
 export const PERF_URL = `${REPO_URL}/blob/main/docs/perf-m5.md`
 
 // 由作者维护：改这里即可让下载地址与页面上显示的版本号同步更新
-export const VERSION = 'v1.0.0'
+export const VERSION = 'v1.1.0'
 
 /** 当前版本的 Release 页面，用于「完整更新日志」 */
 export const RELEASE_URL = `${RELEASES_URL}/tag/${VERSION}`
@@ -114,25 +116,25 @@ export const MIRROR_PREFIX = 'https://v4.gh-proxy.org/'
 export const DOWNLOAD_MIRROR_URL = `${MIRROR_PREFIX}${DOWNLOAD_URL}`
 
 /** 第 2.1 节一句话，用于站点 description / meta */
-export const DESCRIPTION = '1 MB 的 Windows 截图标注工具（Rust，纯 CPU 渲染，待机 0% CPU）'
+export const DESCRIPTION = '不到 2 MB 的 Windows 截图标注工具（Rust，纯 CPU 渲染，待机 0% CPU）'
 
 export const downloadInfo = {
   platform: 'Windows x64',
   portable: '绿色免安装',
-  packageSize: '0.89 MB',
+  packageSize: '1.03 MB',
   license: 'GPL-3.0-only',
 } as const
 
 export const stats: Stat[] = [
   {
     label: '单文件体积',
-    value: '1.60',
+    value: '1.89',
     unit: 'MB',
     note: '一个 exe 就是全部',
   },
   {
     label: '下载包',
-    value: '0.89',
+    value: '1.03',
     unit: 'MB',
     note: 'zip，含文档与许可证',
   },
@@ -171,24 +173,24 @@ export const releaseUpdate: ReleaseUpdate = {
   title: '这次更新了什么',
   changes: [
     {
-      icon: 'language',
-      title: '界面支持四门语言，切换立即生效',
-      body: '设置 →「通用」→「语言」可选简体中文、繁體中文、English、日本語，选完立即生效，界面不重开、不闪烁。默认跟随系统：简体中文系统照旧，不支持的系统语言一律回落 English，非中文用户第一次打开不会看到一屏中文。文案全部进语言表并在编译期嵌入，漏一条是编译错误，不会突然冒出一句中文。四门语言各用系统自带的界面字体；标注内容字体不跟着界面语言变，导出的图不会因为换个界面语言就变样。',
+      icon: 'watermark',
+      title: '水印：文字或图片，单个或平铺',
+      body: '第 11 种标注对象。拖一个框就是水印的尺寸，字随框变，超宽自动按比例缩；文字支持输入法与 Ctrl+V 粘贴，图片支持 PNG / JPEG / WebP。平铺自动铺满选区、45° 斜排、奇数行错半格；框顶边外一个弧形手柄拖角度，Shift 吸附 15°。工具栏第二行两条滑杆直调透明度（5%–100%，默认 40%）与平铺间距（1.0–3.0），松手一步撤销。入口是工具栏水印格或字母键 W。文字与图片水印可以同时存在，切换内容类型只影响下次新建。',
     },
     {
-      icon: 'shield',
-      title: '拿不到管理员权限也能启动',
-      body: 'manifest 从「强制管理员」改为 highestAvailable：管理员账户照旧自动提权，行为完全不变；公司 / 学校统一管理、拿不到 UAC 凭据的标准账户不再卡在启动之前，以普通权限直接运行。代价是截不到以管理员身份运行的程序窗口（UIPI 限制），启动时弹一次托盘气泡说明原因。开机自启的权限级别跟随当前账户，「我要反馈」的系统信息里也带上了当前权限。',
+      icon: 'speed',
+      title: '贴一张图片水印，界面还能动',
+      body: '单个图片水印的重绘从 650 ms/帧降到 17 ms（1920×1080 脏区；400×60 的小脏区 0.45 ms）。原先每帧都要把整张源图重新采样再旋转合成，与脏区大小无关。拖缩放手柄、滚轮调字号这类尺寸一直在变的操作走低分辨率预览，停手 250 ms 后自动恢复清晰；平铺的整体重绘也从 47 ms 降到 16.5 ms（1080p 整片）。',
     },
     {
-      icon: 'link',
-      title: '关于页标明官方下载渠道',
-      body: 'GPL-3.0 允许第三方原样打包再收费分发，技术上防不住；能做的只是让拿到打包版的用户知道官方版本免费。关于页新增「官网 · 永久免费」一行（airsnip.bddxg.top），底部一条小字提示「软件免费 · 第三方购买 · 请向卖方申请退款」。',
+      icon: 'move',
+      title: '平铺水印能拖着挪位置',
+      body: '平铺的框恒等于选区、本身不能拖，所以拖动改的是图案相位——框仍然盖满选区，图案跟手错位，方向键微调、Shift 锁轴同一套。平铺被选中时命中区就是整个选区，想平移选区先取消选中。',
     },
     {
-      icon: 'longshot',
-      title: '长截图遇到半透明窗口，直说是哪一类',
-      body: '抓到半透明 / 分层窗口时拼接会失败，现在直接告诉你是哪一类窗口，而不是只报一句「定位失败」。根因同时记进日志，设置 →「通用」页底部点「打开日志文件夹」就能拿到 %TEMP%\\airsnip\\ 下的文件，报障时一并附上即可。',
+      icon: 'target',
+      title: '带水印导出不再贴错位置',
+      body: '复制 / 保存 / 快存 / 贴图时，水印原先在裁剪原点非零的情况下会贴错位置，平铺水印尤其明显。现在导出与屏幕预览共用同一套坐标换算，导出的图与覆盖层里看到的一致。',
     },
   ],
 }
@@ -255,6 +257,13 @@ export const tools: Tool[] = [
     icon: 'freehand',
     description: '按 2px 最小步距采样点列，二次贝塞尔平滑，命中按折线距离判定。',
   },
+  {
+    key: 'W',
+    name: '水印',
+    icon: 'watermark',
+    description:
+      '文字或图片，单个或平铺；拖框即尺寸，拖框顶边外的弧形手柄旋转，第二行滑杆调透明度与间距。',
+  },
 ]
 
 export const shortcuts: Shortcut[] = [
@@ -294,6 +303,12 @@ export const shortcuts: Shortcut[] = [
       '切换工具：矩形 / 箭头 / 文本 / 模糊 / 荧光笔 / 聚光灯 / 序号 / 直线 / 椭圆 / 手绘（可改）；框选完默认是移动态，选工具后才进绘制',
     scope: 'overlay',
   },
+  {
+    keys: ['W'],
+    action:
+      '切换水印工具（可改）：拖框放文字或图片水印，第二行切换文字 / 图片、单个 / 平铺并拖滑杆调透明度与间距；框顶边外弧形手柄拖旋转，Shift 吸附 15°',
+    scope: 'overlay',
+  },
   { keys: ['Ctrl', 'Z'], action: '撤销（Ctrl+Y 或 Ctrl+Shift+Z 重做）', scope: 'overlay' },
   {
     keys: ['双击', '徽标'],
@@ -319,7 +334,7 @@ export const shortcuts: Shortcut[] = [
   { keys: ['空格', '拖动'], action: '移动整个选区', scope: 'overlay' },
   {
     keys: ['滚轮'],
-    action: '调线宽 / 模糊强度 / 字号（悬停对象或空白处）',
+    action: '调线宽 / 模糊强度 / 字号 / 水印字号（悬停对象或空白处）',
     scope: 'overlay',
   },
   { keys: ['Esc'], action: '取消截图', scope: 'overlay' },
@@ -392,8 +407,8 @@ export const screenshots: Screenshot[] = [
     id: 'toolbar',
     title: '工具栏',
     caption:
-      '「工具栏」页：24 个元素逐项显隐——工具组（移动 + 10 个工具）、3 个色块（2 纯色 + 1 渐变）、填充 / 线型 / 撤销 / 重做 / 字体行、贴图 / 长截图、复制 / 快存 / 保存；组头可整组全显或全隐。页脚提示：复制 / 保存藏了之后 Enter 仍复制、Ctrl+S 仍保存。',
-    alt: 'AirSnip 设置窗口的「工具栏」页，24 个工具栏元素分成五组逐项开关，含 3 个色块、线型格子与快存按钮，页脚提示隐藏后 Enter 仍复制、Ctrl+S 仍保存',
+      '「工具栏」页：工具栏元素分组逐项显隐——工具组（移动与各标注工具）、3 个色块（2 纯色 + 1 渐变）、填充 / 线型 / 撤销 / 重做 / 字体行、贴图 / 长截图、复制 / 快存 / 保存；组头可整组全显或全隐。页脚提示：复制 / 保存藏了之后 Enter 仍复制、Ctrl+S 仍保存。',
+    alt: 'AirSnip 设置窗口的「工具栏」页，工具栏元素分成五组逐项开关，含 3 个色块、线型格子与快存按钮，页脚提示隐藏后 Enter 仍复制、Ctrl+S 仍保存',
     src: '/images/toolbar.webp',
     width: 722,
     height: 552,
@@ -402,7 +417,7 @@ export const screenshots: Screenshot[] = [
     id: 'shortcuts',
     title: '快捷键',
     caption:
-      '「快捷键」页：分「截图 / 输出 / 工具」三个子页签，图中选中「工具」，列出移动 V 与 10 个标注工具的按键，全部可改；底部「恢复默认」一键还原，并提示无修饰键会覆盖其他程序按键。',
+      '「快捷键」页：分「截图 / 输出 / 工具」三个子页签，图中选中「工具」，列出移动 V 与各标注工具的按键，全部可改；底部「恢复默认」一键还原，并提示无修饰键会覆盖其他程序按键。',
     alt: 'AirSnip 设置窗口的「快捷键」页，分截图、输出、工具三个子页签，当前为工具页签，逐项列出移动 V 与矩形到数字键 1–0 的标注工具按键，底部有恢复默认按钮',
     src: '/images/shortcuts.webp',
     width: 722,

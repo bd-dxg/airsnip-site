@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * 首页演示台：按真实覆盖层 1:1 重绘的工具栏 + 10 个可玩的标注工具。
+ * 首页演示台：按真实覆盖层 1:1 重绘的工具栏 + 10 个可玩的标注工具（水印不在其中）。
  * 阶段 3 范围：对象数组（支持叠加）、箭头曲线、文本、模糊、荧光笔、聚光灯、序号徽标、
  * 直线、椭圆、手绘，以及每个工具一句提示。
  * 所有数字与配色都来自 data/site.ts 的 `demo`，不在这里另写一份。
@@ -1069,7 +1069,8 @@ function onWindowKey(ev: KeyboardEvent): void {
     return
   }
 
-  const tool = tools.find((item) => item.key === ev.key)
+  // 演示台只复刻 10 个数字键工具；水印（W）在软件里，这里不接管
+  const tool = tools.find((item) => item.key === ev.key && /^\d$/.test(item.key))
   if (!tool) return
   setTool(tool.icon)
   ev.preventDefault()
@@ -1480,7 +1481,7 @@ const statusText = computed(() => {
 <template>
   <div id="as-demo" class="as-demo" :style="paletteStyle">
     <p class="as-demo__notice">
-      软件里按 <kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd> 就能直接切换这十个工具（快捷键可在设置里改）；这里也能按，只是简化演示，不代表全部功能。
+      软件里按 <kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd> 就能直接切换这十个工具（快捷键可在设置里改，水印是 <kbd>W</kbd>）；这里也能按，只是简化演示，不代表全部功能。
     </p>
 
     <div

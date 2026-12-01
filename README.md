@@ -58,14 +58,14 @@ docs/
    └─ theme/                 # Layout、custom.css、components/
 ```
 
-首页首屏是一块可玩的矢量演示台（`components/DemoStage.vue`），不是截图：工具栏与 10 个标注工具按软件源码 1:1 复刻，几何与色值全在 `site.ts` 的 `demo` 块，图标从软件仓库 `assets/icons/ui/toolbar` 复制。复刻规则见 spec 第 10.1 节。
+首页首屏是一块可玩的矢量演示台（`components/DemoStage.vue`），不是截图：工具栏与 10 个数字键工具按软件源码 1:1 复刻（水印 `W` 不在演示范围），几何与色值全在 `site.ts` 的 `demo` 块，图标从软件仓库 `assets/icons/ui/toolbar` 复制。复刻规则见 spec 第 10.1 节。
 
 ## 如何更换版本号与下载线路
 
 只改 `docs/.vitepress/data/site.ts`：
 
 ```ts
-export const VERSION = 'v1.0.0'                   // 版本号
+export const VERSION = 'v1.1.0'                   // 版本号
 export const MIRROR_PREFIX = 'https://v4.gh-proxy.org/' // 国内加速站前缀
 ```
 
@@ -94,7 +94,7 @@ https://github.com/bd-dxg/airsnip/releases/download/<VERSION>/airsnip-<VERSION>-
 
 ## TODO（待作者 / 人工确认）
 
-1. **下载包体积口径**：`v1.0.0` 的 `airsnip-v1.0.0-win-x64.zip` 实测为 928,684 字节（约 0.89 MiB / 0.93 MB 十进制），页面写的是「约 0.89 MB」（按 MiB 计，与历次口径一致）；单个 exe 为 1,680,896 字节（约 1.60 MiB）。如需精确，改 `downloadInfo.packageSize` 与 `stats`。
+1. **下载包体积口径**：`v1.1.0` 的 `airsnip-v1.1.0-win-x64.zip` 为 1,082,271 字节（约 1.03 MiB / 1.08 MB 十进制），页面写的是「约 1.03 MB」（按 MiB 计，与历次口径一致）；单个 exe 为 1,982,976 字节（约 1.89 MiB）。首页文案按「不到 2 MB」描述，不再写「1 MB」。如需精确，改 `downloadInfo.packageSize` 与 `stats`。
 2. **截图为 WebP**：作者提供的原图为 `.webp`（文档示例写的是 `.jpg`）。为避免引入图片处理依赖，站点直接引用 webp，未做转码；`og:image` 同样是 webp，个别社交平台预览支持有限，如需要可另出一张 png。
 3. **图片体积**：7 张图片当前均小于 450 KB（最大为 `hero.webp` 约 417 KB），暂不需要压缩。
 4. **`about.webp` 中的赞助信息**：按文档要求原样展示，站点不新增任何赞助页或收款码。
@@ -102,5 +102,5 @@ https://github.com/bd-dxg/airsnip/releases/download/<VERSION>/airsnip-<VERSION>-
    - 版本号取 `v0.8.1`（文档写的是 `v0.5.0`）。
    - 标注工具键序按「快捷键」页截图：`4 = 高斯模糊`、`5 = 荧光笔`（文档 2.5 / 2.6 写的是荧光笔 4、模糊 5）。
    - 下载卡片主按钮指向国内加速线路（文档要求主按钮指向 `DOWNLOAD_URL` 官方地址），官方地址作为副按钮并列展示。
-6. **演示台后续项**：`DemoStage.vue` 已 2800 行，待拆到 `theme/components/demo/` 下（类型 / 几何 / 渲染 / 交互分开），拆分前先跑一遍 CDP 回归。线型（虚线 / 点划线）、撤销 / 重做、贴图、长截图、复制 / 快存 / 保存仍是装饰按钮，未接行为。
+6. **演示台后续项**：`DemoStage.vue` 已 2800 行，待拆到 `theme/components/demo/` 下（类型 / 几何 / 渲染 / 交互分开），拆分前先跑一遍 CDP 回归。水印（`W`）未接演示，演示台工具栏也不渲染该格；线型（虚线 / 点划线）、撤销 / 重做、贴图、长截图、复制 / 快存 / 保存仍是装饰按钮，未接行为。
 7. **`AudienceCards`（适合谁）已从首页下线**，组件与 `audiences` 数据保留，位置待定（可能并进 `guide/features.md`）。

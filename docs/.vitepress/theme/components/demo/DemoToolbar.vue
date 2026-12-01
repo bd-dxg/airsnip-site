@@ -30,6 +30,9 @@ const emit = defineEmits<{
   openPanel: [index: number]
 }>()
 
+/** 演示台只复刻数字键的 10 个工具：水印（W）不在演示范围内 */
+const barTools = tools.filter((tool) => /^\d$/.test(tool.key))
+
 function iconStyle(icon: string): Record<string, string> {
   return { '--as-demo-mask': `url(/demo/icons/${icon}.svg)` }
 }
@@ -50,7 +53,7 @@ function iconStyle(icon: string): Record<string, string> {
     <span class="as-demo__sep" aria-hidden="true" />
 
     <button
-      v-for="tool in tools"
+      v-for="tool in barTools"
       :key="tool.key"
       type="button"
       class="as-demo__btn"

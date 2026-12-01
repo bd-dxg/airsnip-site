@@ -7,7 +7,7 @@ import Reveal from './Reveal.vue'
   <section class="as-section" aria-labelledby="as-caps-title">
     <Reveal as="h2" id="as-caps-title" class="as-section__title">标注分三组</Reveal>
     <Reveal as="p" class="as-section__lead" :delay="60">
-      十个标注工具按用途分三组；上面的演示台都能试，正式截图时按数字键直接切。
+      标注工具按用途分三组；上面的演示台都能试，正式截图时按数字键直接切。
     </Reveal>
     <ol class="as-caps">
       <Reveal
