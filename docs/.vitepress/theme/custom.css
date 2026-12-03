@@ -840,6 +840,13 @@ button:focus-visible,
     gap: 20px;
   }
 
+  /* 单个卡片时不占半列，居中一段宽度 */
+  .as-release__grid[data-count='1'] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
   .as-reasons {
     grid-template-columns: repeat(2, 1fr);
   }
