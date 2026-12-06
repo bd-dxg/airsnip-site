@@ -99,7 +99,7 @@ export const THIRD_PARTY_URL = `${REPO_URL}/blob/main/THIRD-PARTY.md`
 export const PERF_URL = `${REPO_URL}/blob/main/docs/perf-m5.md`
 
 // 由作者维护：改这里即可让下载地址与页面上显示的版本号同步更新
-export const VERSION = 'v1.1.1'
+export const VERSION = 'v1.1.2'
 
 /** 当前版本的 Release 页面，用于「完整更新日志」 */
 export const RELEASE_URL = `${RELEASES_URL}/tag/${VERSION}`
@@ -121,20 +121,20 @@ export const DESCRIPTION = '不到 2 MB 的 Windows 截图标注工具（Rust，
 export const downloadInfo = {
   platform: 'Windows x64',
   portable: '绿色免安装',
-  packageSize: '1.03 MB',
+  packageSize: '1.04 MB',
   license: 'GPL-3.0-only',
 } as const
 
 export const stats: Stat[] = [
   {
     label: '单文件体积',
-    value: '1.89',
+    value: '1.91',
     unit: 'MB',
     note: '一个 exe 就是全部',
   },
   {
     label: '下载包',
-    value: '1.03',
+    value: '1.04',
     unit: 'MB',
     note: 'zip，含文档与许可证',
   },
@@ -173,9 +173,24 @@ export const releaseUpdate: ReleaseUpdate = {
   title: '这次更新了什么',
   changes: [
     {
-      icon: 'watermark',
-      title: '单个水印转角度后不再被切平',
-      body: '文字或图片水印转了角度之后，两端原先会被齐齐切掉一条，切口是一条水平或垂直于屏幕的直线——看着像字被塞进一个没跟着转的框里。现在裁剪范围按旋转后的范围算，拖动中的预览和松手后的整屏显示都不再被切。平铺水印本来就该裁在框内，不受影响。',
+      icon: 'clipboard',
+      title: '复制截图不再偶发「复制失败」',
+      body: '点复制偶尔会失败一次，重按又好了——别的程序正好占着剪贴板的那一瞬间就会写不进去。现在写剪贴板带重试，编码失败和写入失败也分开判断，只有真的写不进去才提示。',
+    },
+    {
+      icon: 'update',
+      title: '复制完立刻粘贴，拿到的是新图',
+      body: '以前按完复制马上 Ctrl+V，粘出来可能是上一张。图片编码挡在写剪贴板之前，覆盖层没等结果就关了，两者撞在一起。现在编码提前做完，覆盖层也会等回包再关。',
+    },
+    {
+      icon: 'toggle',
+      title: '开机自启开关显示的状态准了',
+      body: '明明显示「已开启」，重启后却没自启。以前建出计划任务就算成功，现在会查任务的真实状态，「被安全软件禁用」「程序挪过位置导致路径失效」都能在设置里直接看出来。',
+    },
+    {
+      icon: 'target',
+      title: '自启状态直接问系统',
+      body: '旧办法是读任务计划存在磁盘上的文件再解析，而「是否禁用」的标记在那里出现两次，取错一处就会把「被禁用」看成「启用」。现在直接向系统查询任务状态，不再依赖文件格式。',
     },
   ],
 }
