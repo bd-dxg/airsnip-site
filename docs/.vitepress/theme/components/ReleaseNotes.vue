@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { RELEASE_URL, VERSION, releaseUpdate, type ReleaseChange } from '../../data/site'
+import { RELEASE_URL, VERSION, type ReleaseChange } from '../../data/site'
+import { useCopy } from '../../data/copy'
 import Reveal from './Reveal.vue'
+
+const copy = useCopy()
 
 /** 卡片图标：组件只管排版，图标在这里映射成内联 svg */
 const icons: Record<ReleaseChange['icon'], string> = {
@@ -53,14 +56,14 @@ const icons: Record<ReleaseChange['icon'], string> = {
     <Reveal as="header" class="as-release__head">
       <span class="as-release__badge">
         <span class="as-release__dot" aria-hidden="true" />
-        最新 <strong>{{ VERSION }}</strong>
+        {{ copy.release.latest }} <strong>{{ VERSION }}</strong>
       </span>
-      <h2 id="as-release-title" class="as-section__title">{{ releaseUpdate.title }}</h2>
+      <h2 id="as-release-title" class="as-section__title">{{ copy.release.title }}</h2>
     </Reveal>
 
-    <div class="as-release__grid" :data-count="releaseUpdate.changes.length">
+    <div class="as-release__grid" :data-count="copy.release.changes.length">
       <Reveal
-        v-for="(item, index) in releaseUpdate.changes"
+        v-for="(item, index) in copy.release.changes"
         :key="item.title"
         as="article"
         :delay="index * 60"
@@ -86,8 +89,8 @@ const icons: Record<ReleaseChange['icon'], string> = {
     </div>
 
     <Reveal as="p" class="as-footnote as-release__more" :delay="160">
-      <a :href="RELEASE_URL" target="_blank" rel="noopener">完整更新日志</a>
-      （含 SHA256 校验值）
+      <a :href="RELEASE_URL" target="_blank" rel="noopener">{{ copy.release.more }}</a>
+      {{ copy.release.moreNote }}
     </Reveal>
   </section>
 </template>

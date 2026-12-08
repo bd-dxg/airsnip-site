@@ -7,7 +7,9 @@ import {
   VERSION,
   downloadInfo,
 } from '../../data/site'
+import { fill, useCopy } from '../../data/copy'
 
+const copy = useCopy()
 const mirrorHost = new URL(MIRROR_PREFIX).host
 </script>
 
@@ -15,22 +17,26 @@ const mirrorHost = new URL(MIRROR_PREFIX).host
   <div class="as-card as-download">
     <div class="as-download__actions">
       <a class="as-button" :href="DOWNLOAD_MIRROR_URL" target="_blank" rel="noopener">
-        下载 AirSnip {{ VERSION }}（国内加速）
+        {{ fill(copy.download.mirrorLabel, { version: VERSION }) }}
       </a>
       <a class="as-button as-button--ghost" :href="DOWNLOAD_URL" target="_blank" rel="noopener">
-        GitHub 官方地址
+        {{ copy.download.officialLabel }}
       </a>
     </div>
     <p class="as-download__meta">
-      {{ downloadInfo.platform }} · {{ downloadInfo.portable }} · 约
-      {{ downloadInfo.packageSize }}
+      {{
+        fill(copy.download.meta, {
+          platform: downloadInfo.platform,
+          portable: copy.download.portable,
+          size: downloadInfo.packageSize,
+        })
+      }}
     </p>
     <p class="as-download__note">
-      两条线路是同一个 zip：加速线路由 {{ mirrorHost }} 转发 GitHub 的文件，内容完全一致，国内直连 GitHub
-      打不开时用它。
+      {{ fill(copy.download.note, { host: mirrorHost }) }}
     </p>
     <a class="as-download__alt" :href="RELEASES_URL" target="_blank" rel="noopener">
-      在 GitHub 查看全部版本
+      {{ copy.download.allReleases }}
     </a>
   </div>
 </template>
