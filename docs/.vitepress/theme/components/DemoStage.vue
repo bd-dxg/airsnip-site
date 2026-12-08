@@ -9,6 +9,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import { useInView } from '../../composables/useInView'
 import { useReducedMotion } from '../../composables/useReducedMotion'
 import { demo, tools } from '../../data/site'
+import { fill, useCopy, useLocalePrefix } from '../../data/copy'
 import type { Point, BadgeMark, BoxObject, RectObject, HighlightObject, BlurObject, GlowObject, ArrowObject, TextObject, NumberObject, DemoObject, HandleId, HandleKey } from './demo/types'
 import { isBox, supportsGradient } from './demo/types'
 import { lerp, snapDirection, squareCorner, arrowPolyline, dist, distToSegment, distToPolyline, polylineLength, arrowBodyPath, arrowHead, freehandPath, textBox, boundsOf, numberRadius, badgeInk, badgeCheckPath, badgeCrossPath, numberHead, numberLeaderPath } from './demo/geometry'
@@ -18,6 +19,8 @@ import ColorPanel from './demo/ColorPanel.vue'
 import DemoToolbar from './demo/DemoToolbar.vue'
 
 const stage = demo.stage
+const copy = useCopy()
+const prefix = useLocalePrefix()
 const swatch = demo.swatches.solid[0]
 /** 渐变套数（gradientSets 的套数）：双击渐变色块在其中循环 */
 const gradientSets = demo.swatches.gradientSets
@@ -1274,7 +1277,7 @@ async function autoplay(): Promise<void> {
   void stageEl.value?.offsetWidth
 
   playing.value = true
-  caption.value = '① 拖出一个矩形'
+  caption.value = copy.value.demo.captions[0]
 
   // 1) 画出来：1 秒，手拖的节奏
   timers.push(
@@ -1289,7 +1292,7 @@ async function autoplay(): Promise<void> {
   timers.push(
     window.setTimeout(() => {
       if (aborted) return
-      caption.value = '② 按住右上角的小圆点往里拖 → 圆角变大'
+      caption.value = copy.value.demo.captions[1]
     }, 1500),
   )
   timers.push(
@@ -1303,7 +1306,7 @@ async function autoplay(): Promise<void> {
   timers.push(
     window.setTimeout(() => {
       if (aborted) return
-      caption.value = '③ 在这条边上滚滚轮 → 边框变粗'
+      caption.value = copy.value.demo.captions[2]
     }, 3300),
   )
   timers.push(
@@ -1455,23 +1458,28 @@ const editorStyle = computed(() => {
 const statusText = computed(() => {
   const o = selected.value
   if (!o) return ''
+  const t = copy.value.demo.status
   switch (o.kind) {
     case 'rect':
-      return `圆角 ${Math.round(o.radius)}px · 线宽 ${Math.round(o.stroke)}px`
+      return fill(t.radiusStroke, { radius: Math.round(o.radius), stroke: Math.round(o.stroke) })
     case 'ellipse':
     case 'arrow':
     case 'line':
     case 'freehand':
-      return `线宽 ${Math.round(o.stroke)}px`
+      return fill(t.stroke, { stroke: Math.round(o.stroke) })
     case 'blur':
-      return `模糊 ${Math.round(o.radius)}px · 圆角 ${Math.round(o.corner)}px`
+      return fill(t.blur, { radius: Math.round(o.radius), corner: Math.round(o.corner) })
     case 'text':
-      return `字号 ${Math.round(o.fontSize)}px`
+      return fill(t.fontSize, { size: Math.round(o.fontSize) })
     case 'number':
-      return o.mark === 'num' ? `编号 ${o.value}` : o.mark === 'check' ? '对勾徽标' : '叉号徽标'
+      return o.mark === 'num'
+        ? fill(t.badgeNum, { value: o.value })
+        : o.mark === 'check'
+          ? t.badgeCheck
+          : t.badgeCross
     case 'highlight':
     case 'glow':
-      return `圆角 ${Math.round(o.corner)}px`
+      return fill(t.corner, { corner: Math.round(o.corner) })
     default:
       return ''
   }
@@ -1481,7 +1489,8 @@ const statusText = computed(() => {
 <template>
   <div id="as-demo" class="as-demo" :style="paletteStyle">
     <p class="as-demo__notice">
-      软件里按 <kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd> 就能直接切换这十个工具（快捷键可在设置里改，水印是 <kbd>W</kbd>）；这里也能按，只是简化演示，不代表全部功能。
+      {{ copy.demo.noticeBefore }} <kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd>
+      {{ copy.demo.noticeMiddle }} <kbd>W</kbd>{{ copy.demo.noticeAfter }}
     </p>
 
     <div
@@ -1491,7 +1500,7 @@ const statusText = computed(() => {
       :style="{ cursor }"
       tabindex="0"
       role="group"
-      aria-label="标注演示台：按 1–9 或 0 切换工具，V 切回移动，Esc 取消选中"
+      :aria-label="copy.demo.stageAria"
       @wheel="onWheel"
       @pointerdown="onPointerDown"
       @pointermove="onHoverMove"
@@ -1521,7 +1530,7 @@ const statusText = computed(() => {
         aria-hidden="true"
       />
 
-      <svg class="as-demo__ink" :viewBox="`0 0 ${stage.width} ${stage.height}`" role="group" aria-label="标注演示区">
+      <svg class="as-demo__ink" :viewBox="`0 0 ${stage.width} ${stage.height}`" role="group" :aria-label="copy.demo.inkAria">
         <defs>
           <mask
             id="as-demo-glow-mask"
@@ -1811,7 +1820,7 @@ const statusText = computed(() => {
           stroke-width="1.5"
           tabindex="0"
           role="slider"
-          aria-label="圆角半径"
+          :aria-label="copy.demo.radiusAria"
           :aria-valuenow="Math.round(grip.value)"
           aria-valuemin="0"
           :aria-valuemax="grip.max"
@@ -1860,7 +1869,7 @@ const statusText = computed(() => {
         type="button"
         class="as-demo__badge-toggle"
         :style="badgeToggleStyle"
-        aria-label="切换徽标形态"
+        :aria-label="copy.demo.badgeToggleAria"
         :aria-expanded="badgeMenuId === selectedNumber.id"
         @click="toggleBadgeMenu"
       >
@@ -1872,9 +1881,15 @@ const statusText = computed(() => {
         :style="badgeMenuStyle"
         role="menu"
       >
-        <button type="button" role="menuitem" @click="setBadgeMark(selectedNumber, 'num')">数字</button>
-        <button type="button" role="menuitem" @click="setBadgeMark(selectedNumber, 'check')">对勾</button>
-        <button type="button" role="menuitem" @click="setBadgeMark(selectedNumber, 'cross')">叉号</button>
+        <button type="button" role="menuitem" @click="setBadgeMark(selectedNumber, 'num')">
+          {{ copy.demo.badgeMenu.num }}
+        </button>
+        <button type="button" role="menuitem" @click="setBadgeMark(selectedNumber, 'check')">
+          {{ copy.demo.badgeMenu.check }}
+        </button>
+        <button type="button" role="menuitem" @click="setBadgeMark(selectedNumber, 'cross')">
+          {{ copy.demo.badgeMenu.cross }}
+        </button>
       </div>
 
       <div v-if="editingText" class="as-demo__editor" :style="editorStyle">
@@ -1883,7 +1898,7 @@ const statusText = computed(() => {
           v-model="editingText.text"
           type="text"
           maxlength="24"
-          aria-label="标注文字"
+          :aria-label="copy.demo.textInputAria"
           @keydown.enter.prevent="commitText"
           @keydown.esc.prevent="cancelText"
           @blur="commitText"
@@ -1899,19 +1914,19 @@ const statusText = computed(() => {
         :style="guideStyle"
         aria-hidden="true"
       >
-        <strong>{{ guide === 'width' ? '在这条边上滚滚轮' : '按住往里拖' }}</strong>
-        <span>{{ guide === 'width' ? '边框会变粗' : '圆角会变大' }}</span>
+        <strong>{{ guide === 'width' ? copy.demo.pointer.widthTitle : copy.demo.pointer.radiusTitle }}</strong>
+        <span>{{ guide === 'width' ? copy.demo.pointer.widthSub : copy.demo.pointer.radiusSub }}</span>
       </p>
 
       <div class="as-demo__controls">
-        <div class="as-demo__theme" role="group" aria-label="演示软件主题">
+        <div class="as-demo__theme" role="group" :aria-label="copy.demo.themeGroupAria">
           <button
             type="button"
             :class="{ 'is-active': theme === 'light' }"
             :aria-pressed="theme === 'light'"
             @click="theme = 'light'"
           >
-            浅色
+            {{ copy.demo.themeLight }}
           </button>
           <button
             type="button"
@@ -1919,11 +1934,15 @@ const statusText = computed(() => {
             :aria-pressed="theme === 'dark'"
             @click="theme = 'dark'"
           >
-            深色
+            {{ copy.demo.themeDark }}
           </button>
         </div>
-        <button type="button" class="as-demo__reset as-demo__only-wide" @click="resetDemo">重播演示</button>
-        <button type="button" class="as-demo__reset as-demo__only-wide" @click="clearAll">清空</button>
+        <button type="button" class="as-demo__reset as-demo__only-wide" @click="resetDemo">
+          {{ copy.demo.replay }}
+        </button>
+        <button type="button" class="as-demo__reset as-demo__only-wide" @click="clearAll">
+          {{ copy.demo.clear }}
+        </button>
       </div>
 
       <DemoToolbar
@@ -1954,18 +1973,17 @@ const statusText = computed(() => {
     <p class="as-demo__hint">
       <span class="as-demo__only-wide">
         <template v-if="activeTool === 'rect'">
-          拖右上角的小圆点改圆角、拖八个白方块缩放；想移动就先点最左边的「移动」再拖，在矩形上滚滚轮调线宽（按住 Ctrl 三倍步进）。
-          右上角还能切软件的浅色 / 深色主题（软件里另有「跟随系统」）。
+          {{ copy.demo.hintRect }}
         </template>
         <template v-else-if="activeTool === 'move'">
-          点任意标注选中它，拖一下整体移动；换工具继续画，画完还能拖控制点改。
+          {{ copy.demo.hintMove }}
         </template>
-        <template v-else> {{ demo.toolHints[activeTool] }}，在舞台上试一试。 </template>
+        <template v-else>{{ copy.demo.toolHints[activeTool] }}{{ copy.demo.hintToolSuffix }}</template>
       </span>
       <span class="as-demo__only-narrow">
-        窄屏只展示效果；在电脑上用鼠标打开，就能亲手拖圆角、滚滚轮调线宽。
+        {{ copy.demo.hintNarrow }}
       </span>
-      <a class="as-demo__doc-link" href="/guide/features">全部标注工具 →</a>
+      <a class="as-demo__doc-link" :href="`${prefix}/guide/features`">{{ copy.demo.allToolsLink }}</a>
       <span v-if="statusText" class="as-demo__state">{{ statusText }}</span>
     </p>
   </div>

@@ -5,6 +5,7 @@
  * 纯展示 + 事件上抛，所有状态由 DemoStage 持有。
  */
 import { demo, tools } from '../../../data/site'
+import { fill, useCopy } from '../../../data/copy'
 
 const props = defineProps<{
   /** 当前工具（存图标名） */
@@ -30,6 +31,8 @@ const emit = defineEmits<{
   openPanel: [index: number]
 }>()
 
+const copy = useCopy()
+
 /** 演示台只复刻数字键的 10 个工具：水印（W）不在演示范围内 */
 const barTools = tools.filter((tool) => /^\d$/.test(tool.key))
 
@@ -39,12 +42,12 @@ function iconStyle(icon: string): Record<string, string> {
 </script>
 
 <template>
-  <div class="as-demo__toolbar" role="toolbar" aria-label="标注工具栏（演示）">
+  <div class="as-demo__toolbar" role="toolbar" :aria-label="copy.demo.toolbarAria">
     <button
       type="button"
       class="as-demo__btn"
       :class="{ 'is-active': props.activeTool === 'move' }"
-      :title="`${demo.actions.move.name} ${demo.actions.move.hint}`"
+      :title="`${copy.demo.actions.move} ${demo.actions.move.hint}`"
       @click="emit('setTool', 'move')"
     >
       <span class="as-demo__icon" :style="iconStyle(demo.actions.move.icon)" />
@@ -58,7 +61,7 @@ function iconStyle(icon: string): Record<string, string> {
       type="button"
       class="as-demo__btn"
       :class="{ 'is-active': props.activeTool === tool.icon }"
-      :title="`${tool.name} ${tool.key}`"
+      :title="`${copy.tools[tool.icon].name} ${tool.key}`"
       @click="emit('setTool', tool.icon)"
     >
       <span class="as-demo__icon" :style="iconStyle(tool.icon)" />
@@ -74,9 +77,9 @@ function iconStyle(icon: string): Record<string, string> {
         class="as-demo__swatch"
         :class="{ 'is-active': props.paint.gradient === null && props.paint.color === color }"
         :style="{ '--as-demo-swatch': color }"
-        :aria-label="`色块 ${index + 1}（双击换色）`"
+        :aria-label="fill(copy.demo.swatchAria, { n: index + 1 })"
         :aria-pressed="props.paint.gradient === null && props.paint.color === color"
-        :title="`色块 ${index + 1}（双击换色）`"
+        :title="fill(copy.demo.swatchAria, { n: index + 1 })"
         @click="emit('selectSolid', color)"
         @dblclick="emit('openPanel', index)"
       />
@@ -87,10 +90,10 @@ function iconStyle(icon: string): Record<string, string> {
         :style="{
           backgroundImage: `linear-gradient(135deg, ${demo.swatches.gradientSets[props.gradientSet].join(', ')})`,
         }"
-        aria-label="渐变色块"
+        :aria-label="copy.demo.gradientSwatchAria"
         :aria-pressed="props.paint.gradient !== null"
         :disabled="!props.gradientAvailable"
-        title="渐变色块（双击换一套）"
+        :title="copy.demo.gradientSwatchTitle"
         @click="emit('selectGradient')"
         @dblclick="emit('cycleGradient')"
       />
@@ -101,42 +104,42 @@ function iconStyle(icon: string): Record<string, string> {
         type="button"
         class="as-demo__btn"
         :class="{ 'is-active': props.filled }"
-        :title="demo.actions.fill.name"
+        :title="copy.demo.actions.fill"
         :aria-pressed="props.filled"
         @click="emit('toggleFill')"
       >
         <span class="as-demo__icon" :style="iconStyle(demo.actions.fill.icon)" />
       </button>
-      <button type="button" class="as-demo__btn as-demo__btn--wide" :title="demo.actions.line.name">
+      <button type="button" class="as-demo__btn as-demo__btn--wide" :title="copy.demo.actions.line">
         <svg class="as-demo__linestyle" viewBox="0 0 46 20" aria-hidden="true">
           <line x1="8" y1="10" x2="38" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
         </svg>
       </button>
-      <button type="button" class="as-demo__btn" :title="`${demo.actions.undo.name} ${demo.actions.undo.hint}`">
+      <button type="button" class="as-demo__btn" :title="`${copy.demo.actions.undo} ${demo.actions.undo.hint}`">
         <span class="as-demo__icon" :style="iconStyle(demo.actions.undo.icon)" />
       </button>
-      <button type="button" class="as-demo__btn" :title="`${demo.actions.redo.name} ${demo.actions.redo.hint}`">
+      <button type="button" class="as-demo__btn" :title="`${copy.demo.actions.redo} ${demo.actions.redo.hint}`">
         <span class="as-demo__icon" :style="iconStyle(demo.actions.redo.icon)" />
       </button>
 
       <span class="as-demo__sep" aria-hidden="true" />
 
-      <button type="button" class="as-demo__btn" :title="`${demo.actions.pin.name} ${demo.actions.pin.hint}`">
+      <button type="button" class="as-demo__btn" :title="`${copy.demo.actions.pin} ${demo.actions.pin.hint}`">
         <span class="as-demo__icon" :style="iconStyle(demo.actions.pin.icon)" />
       </button>
-      <button type="button" class="as-demo__btn" :title="`${demo.actions.longshot.name} ${demo.actions.longshot.hint}`">
+      <button type="button" class="as-demo__btn" :title="`${copy.demo.actions.longshot} ${demo.actions.longshot.hint}`">
         <span class="as-demo__icon" :style="iconStyle(demo.actions.longshot.icon)" />
       </button>
 
       <span class="as-demo__sep" aria-hidden="true" />
 
-      <button type="button" class="as-demo__btn" :title="`${demo.actions.copy.name} ${demo.actions.copy.hint}`">
+      <button type="button" class="as-demo__btn" :title="`${copy.demo.actions.copy} ${demo.actions.copy.hint}`">
         <span class="as-demo__icon" :style="iconStyle(demo.actions.copy.icon)" />
       </button>
-      <button type="button" class="as-demo__btn" :title="`${demo.actions.quickSave.name} ${demo.actions.quickSave.hint}`">
+      <button type="button" class="as-demo__btn" :title="`${copy.demo.actions.quickSave} ${demo.actions.quickSave.hint}`">
         <span class="as-demo__icon" :style="iconStyle(demo.actions.quickSave.icon)" />
       </button>
-      <button type="button" class="as-demo__btn" :title="`${demo.actions.save.name} ${demo.actions.save.hint}`">
+      <button type="button" class="as-demo__btn" :title="`${copy.demo.actions.save} ${demo.actions.save.hint}`">
         <span class="as-demo__icon" :style="iconStyle(demo.actions.save.icon)" />
       </button>
     </div>

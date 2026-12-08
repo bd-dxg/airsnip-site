@@ -6,6 +6,7 @@
  */
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { hsvToHex, rgbToHsv } from './paint'
+import { fill, useCopy } from '../../../data/copy'
 
 const props = defineProps<{
   /** 打开时色块的颜色，用来初始化 HSV */
@@ -17,6 +18,8 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ change: [hex: string] }>()
+
+const copy = useCopy()
 
 const initial = rgbToHsv(props.color)
 const hue = ref(initial.h)
@@ -100,7 +103,7 @@ onBeforeUnmount(() => {
       ref="hueEl"
       class="as-demo__cp-hue"
       role="slider"
-      aria-label="色相"
+      :aria-label="copy.demo.colorPanel.hueAria"
       :aria-valuenow="Math.round(hue)"
       aria-valuemin="0"
       aria-valuemax="360"
@@ -113,7 +116,7 @@ onBeforeUnmount(() => {
       class="as-demo__cp-sv"
       :style="svStyle"
       role="slider"
-      aria-label="饱和度与明度"
+      :aria-label="copy.demo.colorPanel.svAria"
       @pointerdown="startDrag('sv', $event)"
     >
       <span class="as-demo__cp-dot" :style="svMarkerStyle" />
@@ -125,7 +128,7 @@ onBeforeUnmount(() => {
         type="button"
         class="as-demo__cp-swatch"
         :style="{ '--as-demo-swatch': hex }"
-        :aria-label="`快捷色 ${hex}`"
+        :aria-label="fill(copy.demo.colorPanel.quickAria, { hex })"
         :title="hex"
         @click="pickQuick(hex)"
       />

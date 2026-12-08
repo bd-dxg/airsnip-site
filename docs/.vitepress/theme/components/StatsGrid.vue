@@ -1,22 +1,38 @@
 <script setup lang="ts">
-import { stats, statsFootnote } from '../../data/site'
+import { computed } from 'vue'
+import { stats } from '../../data/site'
+import { useCopy, useLocalePrefix } from '../../data/copy'
 import CountUp from './CountUp.vue'
 import Reveal from './Reveal.vue'
+
+const copy = useCopy()
+const prefix = useLocalePrefix()
+
+/** 数值来自 site.ts，label / note / 个别单位来自文案层 */
+const rows = computed(() =>
+  stats.map((fact) => {
+    const text = copy.value.stats[fact.key]
+    return {
+      key: fact.key,
+      value: fact.value,
+      unit: text?.unit ?? fact.unit,
+      label: text?.label ?? fact.key,
+      note: text?.note ?? '',
+    }
+  }),
+)
 </script>
 
 <template>
   <section class="as-section" aria-labelledby="as-stats-title">
-    <Reveal as="h2" id="as-stats-title" class="as-section__title">实测数字</Reveal>
+    <Reveal as="h2" id="as-stats-title" class="as-section__title">
+      {{ copy.sections.statsTitle }}
+    </Reveal>
     <Reveal as="p" class="as-section__lead" :delay="60">
-      以下为作者在目标机型（2560×1440、无独显）上的实测值，不同环境会有差异。
+      {{ copy.sections.statsLead }}
     </Reveal>
     <div class="as-stats">
-      <Reveal
-        v-for="(stat, index) in stats"
-        :key="stat.label"
-        :delay="index * 70"
-        class="as-card as-stat"
-      >
+      <Reveal v-for="(stat, index) in rows" :key="stat.key" :delay="index * 70" class="as-card as-stat">
         <p class="as-stat__value">
           <CountUp :value="stat.value" />
           <span class="as-stat__unit">{{ stat.unit }}</span>
@@ -26,8 +42,8 @@ import Reveal from './Reveal.vue'
       </Reveal>
     </div>
     <Reveal as="p" class="as-footnote" :delay="80">
-      {{ statsFootnote }}
-      <a href="/about/performance">查看实测方法</a>
+      {{ copy.statsFootnote }}
+      <a :href="`${prefix}/about/performance`">{{ copy.sections.statsMethodLink }}</a>
     </Reveal>
   </section>
 </template>

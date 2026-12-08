@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { tools } from '../../data/site'
+import { useCopy } from '../../data/copy'
 import Reveal from './Reveal.vue'
 
 const props = withDefaults(
@@ -9,6 +10,8 @@ const props = withDefaults(
   }>(),
   { showHeading: true },
 )
+
+const copy = useCopy()
 </script>
 
 <template>
@@ -17,10 +20,10 @@ const props = withDefaults(
     :aria-labelledby="props.showHeading ? 'as-tools-title' : undefined"
   >
     <Reveal v-if="props.showHeading" as="h2" id="as-tools-title" class="as-section__title">
-      标注工具
+      {{ copy.sections.toolsTitle }}
     </Reveal>
     <Reveal v-if="props.showHeading" as="p" class="as-section__lead" :delay="60">
-      覆盖层里按数字键即切换，按键可改；选中对象后可继续移动、缩放、改色。
+      {{ copy.sections.toolsLead }}
     </Reveal>
     <div class="as-tools">
       <Reveal
@@ -31,13 +34,13 @@ const props = withDefaults(
       >
         <div class="as-tool__head">
           <kbd class="as-tool__key">{{ tool.key }}</kbd>
-          <h3 class="as-tool__name">{{ tool.name }}</h3>
+          <h3 class="as-tool__name">{{ copy.tools[tool.icon].name }}</h3>
         </div>
-        <p class="as-tool__desc">{{ tool.description }}</p>
+        <p class="as-tool__desc">{{ copy.tools[tool.icon].description }}</p>
       </Reveal>
     </div>
     <Reveal as="p" class="as-footnote" :delay="80">
-      曲线箭头选中后 1/3、2/3 处出现控制柄，可拖出 S 形，双击恢复直线；矩形、荧光笔、模糊、聚光灯都支持圆角。
+      {{ copy.sections.toolsFootnote }}
     </Reveal>
   </section>
 </template>

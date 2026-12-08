@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { shortcutScopeTitles, shortcuts, type Shortcut } from '../../data/site'
+import { useCopy } from '../../data/copy'
+import type { Scope } from '../../data/copy/types'
 
-const props = defineProps<{ scope?: Shortcut['scope'] }>()
+const props = defineProps<{ scope?: Scope }>()
 
-const rows = computed<Shortcut[]>(() =>
-  props.scope ? shortcuts.filter((item) => item.scope === props.scope) : shortcuts,
+const copy = useCopy()
+
+const rows = computed(() =>
+  props.scope ? copy.value.shortcuts.filter((item) => item.scope === props.scope) : copy.value.shortcuts,
 )
 
-const caption = computed(() => (props.scope ? shortcutScopeTitles[props.scope] : '快捷键'))
+const caption = computed(() =>
+  props.scope ? copy.value.scopeTitles[props.scope] : copy.value.table.caption,
+)
 </script>
 
 <template>
@@ -19,8 +24,8 @@ const caption = computed(() => (props.scope ? shortcutScopeTitles[props.scope] :
       </caption>
       <thead>
         <tr>
-          <th scope="col">按键</th>
-          <th scope="col">动作</th>
+          <th scope="col">{{ copy.table.keys }}</th>
+          <th scope="col">{{ copy.table.action }}</th>
         </tr>
       </thead>
       <tbody>
