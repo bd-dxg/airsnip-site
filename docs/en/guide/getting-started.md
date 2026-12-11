@@ -9,7 +9,7 @@ AirSnip is a portable single file: unzip it and run, nothing is written to the r
 
 ## 1. Download and unzip
 
-Click the download button to get the zip (about 1.04 MB, with docs and license) and unzip it anywhere.
+Click the download button to get the zip (about 1.05 MB, with docs and license) and unzip it anywhere.
 
 <DownloadCard />
 

@@ -14,13 +14,31 @@ import ToolShowcase from '../../.vitepress/theme/components/ToolShowcase.vue'
 `F1` starts it: the screen freezes and you select an area.
 
 - Eight-way resize, hold Space to drag the whole selection, arrow keys nudge by 1 px (`Shift` for 5 px per press)
-- Window snap: before you select, the window under the cursor is highlighted and a click makes it the selection; over controls such as toolbar buttons and text fields it drills down and highlights the control itself, and the wheel walks the capture level up and down
+- Window snap: before you select, the window under the cursor is highlighted and a click makes it the selection; over controls such as toolbar buttons and text fields it drills down and highlights the control itself, and the wheel walks the capture level up and down. Inside a browser it drills just as deep: 12–16 levels in Chrome and 12–15 in Edge, down to a 232×42 button; the wheel steps one level out and back in, and the outermost level is always the whole window. The first query on a browser window takes a little longer (50–75 ms) and runs entirely on a background thread, so the UI never stalls
 - **After selecting, the tool is "move selection"**: drag inside the selection to move it (annotations follow), drag an object to move that object. To draw, pick a tool first (the "Move" button at the far left of the toolbar, or press `V`)
 - With no selection, press `F` to select the whole display under the cursor (taskbar included; with multiple monitors it is the one the mouse is on) and `R` to reuse the selection chosen earlier in this run; both only select, they never finish the capture
 - `Shift+F1` recaptures: it stays in the overlay, freezes the screen again and lets you select; the previous overlay controls are captured into the new image
 - Double-clicking empty space inside the selection copies and finishes (Settings can change it to pin instead)
 - Multiple monitors and negative coordinates are handled correctly (Per-Monitor V2)
 - If `F1` has been cleared, the tray menu's "Screenshot" still works
+
+### Colour picker {#color-picker}
+
+Before you select anything, the colour under the crosshair is shown next to the pointer — no need to capture the screen first and poke at it with a colour tool afterwards.
+
+- HEX by default; `Shift` cycles HEX / RGB / HSL (it switches on release, no need to hold it). The chosen format is remembered across captures
+- `C` copies the value and exits the capture; if copying fails the overlay stays open so you can retry
+- With no selection and no object selected, the arrow keys step the sample point pixel by pixel
+- The magnifier blows up the middle 15 rows of pixels 8× with no interpolation, one pixel per cell; the swatch below it is the only place that shows the pixel's true colour, since the crosshair centre covers it
+- The readout dodges the crosshair — bottom-right if there is room, otherwise top-left — and disappears when you switch to a shape tool such as rectangle or arrow
+
+### Shortcut hints {#key-hints}
+
+Press the capture hotkey and, before you start dragging, the bottom-left corner lists the keys that actually work at that moment: fullscreen / last area / wheel for snap level / recapture / exit.
+
+- Key names come from your settings, so rebinding changes the hints; a key you cleared drops its whole row
+- Only keys with an immediate effect are listed — `Enter`, `Ctrl+S`, `F3` and long shots all need a selection first, so they are not shown here
+- Hovering the hints hides them and moving away brings them right back; they go away once you start selecting and return when you cancel the selection, and they never appear in pin editing mode
 
 ## Annotate {#annotate}
 
@@ -99,6 +117,7 @@ The 11th annotation object. Reach it from the watermark slot in the toolbar or w
 - Appearance: light / dark / follow system, plus a UI scale of auto or a fixed 100%–200% step, applied everywhere (settings panel, overlay toolbar, pinned windows)
 - The Toolbar page: 25 elements toggled one by one (move + 11 tools, 3 color slots, fill / stroke / undo / redo / font row, pin / long shot, copy / quick save / save), with group headers toggling a whole group; hiding only affects drawing — shortcuts and output still work, so `Ctrl+S` still saves with the save button hidden
 - Start with Windows, "press Esc / right-click twice to exit", window snap and control-level snap (all on by default; turning them off restores the old behaviour)
+- "Shortcut hints" (on by default): turning it off stops the bottom-left list of keys you can press yet; the keys themselves keep working
 - "Open log folder" at the bottom of the General page opens `%TEMP%\airsnip\` so you can attach logs to a long-shot bug report
 - The Shortcuts page has three tabs — Capture / Output / Tools — with 21 entries, all remappable (with conflict detection and IME compatibility); each can be cleared to "unset", and "Reset all" restores every shortcut
 - Default pin position (one toggle: on = screen center, off = original position), what double-clicking empty selection space does (copy / pin), save path template, theme; toggles apply and are written immediately

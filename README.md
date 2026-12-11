@@ -65,7 +65,7 @@ docs/
 只改 `docs/.vitepress/data/site.ts`：
 
 ```ts
-export const VERSION = 'v1.1.2'                   // 版本号
+export const VERSION = 'v1.2.0'                   // 版本号
 export const MIRROR_PREFIX = 'https://v4.gh-proxy.org/' // 国内加速站前缀
 ```
 
@@ -83,7 +83,7 @@ https://github.com/bd-dxg/airsnip/releases/download/<VERSION>/airsnip-<VERSION>-
 发版时还有三处要跟手改（它们不会随 `VERSION` 自动变）：
 
 1. `stats` 里的「单文件体积」「下载包」，以及 `downloadInfo.packageSize`
-2. `releaseUpdate`——首页「本次更新」区块的卡片，内容照当次 Release 说明写
+2. `copy/<lang>/home.ts` 的 `release.changes`——首页「本次更新」区块的卡片（三个语言各一份），内容照当次 Release 说明写
 3. `docs/about/performance.md` 表格里的同一组数字
 
 ## 部署
@@ -94,7 +94,7 @@ https://github.com/bd-dxg/airsnip/releases/download/<VERSION>/airsnip-<VERSION>-
 
 ## TODO（待作者 / 人工确认）
 
-1. **下载包体积口径**：`v1.1.2` 的 `airsnip-v1.1.2-win-x64.zip` 为 1,089,282 字节（约 1.04 MiB / 1.09 MB 十进制），页面写的是「约 1.04 MB」（按 MiB 计，与历次口径一致）；单个 exe 为 1,997,824 字节（约 1.91 MiB）。首页文案按「不到 2 MB」描述，不再写「1 MB」。如需精确，改 `downloadInfo.packageSize` 与 `stats`。
+1. **下载包体积口径**：`v1.2.0` 的 `airsnip-v1.2.0-win-x64.zip` 为 1,096,873 字节（约 1.05 MiB / 1.10 MB 十进制），页面写的是「约 1.05 MB」（按 MiB 计，与历次口径一致）；单个 exe 为 2,014,208 字节（约 1.92 MiB）。首页文案按「不到 2 MB」描述，不再写「1 MB」。如需精确，改 `downloadInfo.packageSize` 与 `stats`。
 2. **截图为 WebP**：作者提供的原图为 `.webp`（文档示例写的是 `.jpg`）。为避免引入图片处理依赖，站点直接引用 webp，未做转码；`og:image` 同样是 webp，个别社交平台预览支持有限，如需要可另出一张 png。
 3. **图片体积**：7 张图片当前均小于 450 KB（最大为 `hero.webp` 约 417 KB），暂不需要压缩。
 4. **`about.webp` 中的赞助信息**：按文档要求原样展示，站点不新增任何赞助页或收款码。

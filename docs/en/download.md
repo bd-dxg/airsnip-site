@@ -1,6 +1,6 @@
 ---
 title: Download
-description: "Download AirSnip: a portable single file for Windows x64, about 1.04 MB, unzip and run, no installation."
+description: "Download AirSnip: a portable single file for Windows x64, about 1.05 MB, unzip and run, no installation."
 ---
 
 # Download

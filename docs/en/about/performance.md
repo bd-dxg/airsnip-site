@@ -1,6 +1,6 @@
 ---
 title: Performance
-description: "AirSnip measurements: a 1.91 MB single file, a 1.04 MB download, 2.3–3.8 MB idle memory, 0% idle CPU, 124 ms from hotkey to screen, and 4.6 ms per frame while dragging a selection."
+description: "AirSnip measurements: a 1.92 MB single file, a 1.05 MB download, 2.3–3.8 MB idle memory, 0% idle CPU, 124 ms from hotkey to screen, and 4.6 ms per frame while dragging a selection."
 ---
 
 # Performance
@@ -9,8 +9,8 @@ The numbers below were measured by the author on the target machine. Different e
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Single file | 1.91 MB | One exe is the whole program |
-| Download package | 1.04 MB | zip, with docs and license |
+| Single file | 1.92 MB | One exe is the whole program |
+| Download package | 1.05 MB | zip, with docs and license |
 | Idle memory (cold start) | 2.3 MB | Active Private Working Set before any capture |
 | Idle memory (after one capture) | 3.8 MB | Stable after three captures in a row, no further growth |
 | Idle CPU | 0.00% | Event-driven, no polling |
@@ -24,7 +24,7 @@ During a capture session a bitmap is allocated to fit the screen (about 15 MB at
 
 Idle memory is the active Private Working Set, the same measure as the "Memory" column in Windows 11 Task Manager. The "Commit size" column is a different metric and reads higher.
 
-Memory figures are from v0.14.0 on the target machine: 2.3 MB right after launch, 3.8 MB after one capture. Size figures come from the v1.1.2 release package; watermark redraw comes from the v1.1.0 release build.
+Memory figures are from v0.14.0 on the target machine: 2.3 MB right after launch, 3.8 MB after one capture. Size figures come from the v1.2.0 release package; watermark redraw comes from the v1.1.0 release build.
 
 The test machine is 2560×1440 with no discrete GPU. The raw records for hotkey latency and selection redraw are in
 [perf-m5.md](https://github.com/bd-dxg/airsnip/blob/main/docs/perf-m5.md) (measured on v0.5–v0.6).
