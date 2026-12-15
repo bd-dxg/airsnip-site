@@ -67,7 +67,7 @@ export const THIRD_PARTY_URL = `${REPO_URL}/blob/main/THIRD-PARTY.md`
 export const PERF_URL = `${REPO_URL}/blob/main/docs/perf-m5.md`
 
 // 由作者维护：改这里即可让三语页面的下载地址与版本号同步更新
-export const VERSION = 'v1.2.0'
+export const VERSION = 'v1.2.1'
 
 /** 当前版本的 Release 页面，用于「完整更新日志」 */
 export const RELEASE_URL = `${RELEASES_URL}/tag/${VERSION}`
@@ -91,7 +91,7 @@ export const downloadInfo = {
 } as const
 
 export const stats: StatFact[] = [
-  { key: 'fileSize', value: '1.92', unit: 'MB' },
+  { key: 'fileSize', value: '1.93', unit: 'MB' },
   { key: 'packageSize', value: '1.05', unit: 'MB' },
   { key: 'idleMemory', value: '3.8', unit: 'MB' },
   { key: 'idleCpu', value: '0.00', unit: '%' },

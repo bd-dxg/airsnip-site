@@ -11,24 +11,24 @@ export const release: SiteCopy['release'] = {
   latest: 'Latest',
   changes: [
     {
-      icon: 'palette',
-      title: 'Pick any colour on screen, no screenshot first',
-      body: 'While you capture, the colour under the crosshair is always shown: HEX by default, Shift cycles HEX / RGB / HSL, and C copies the value and exits. The magnifier blows the middle 15 rows of pixels up 8× with no interpolation, one pixel per cell; the readout dodges the crosshair, and switching to a shape tool makes it disappear.',
+      icon: 'update',
+      title: 'Silent background updates',
+      body: 'The update toggle under About → Version becomes a three-way choice: silent background update (default), check and notify, or off. In silent mode the app checks at startup as usual, downloads and verifies in the background, and swaps the new version in when you quit or next launch — never mid-capture, mid-annotation or while a pin is open. A failed download or signature check is dropped quietly. Your old setting carries over.',
     },
     {
-      icon: 'window',
-      title: 'Snap straight to a button inside a web page',
-      body: 'Hover a button, input or card in a web page and the selection snaps to that element, no manual edging. This fixes "in a browser it only ever snaps to the whole content area": Chrome now drills a dozen levels deep, down to a 232×42 button; the wheel steps one level out and back in.',
-    },
-    {
-      icon: 'keyboard',
-      title: 'First screen lists only the keys that work right now',
-      body: 'Press the capture hotkey and, before you start dragging, the bottom-left corner lists fullscreen, last area, wheel for snap level, recapture and exit. Key names come from your settings, so rebinding changes the hints; hover them and they hide, start selecting and they go away. Can be turned off in Settings.',
+      icon: 'toggle',
+      title: 'Colour picker can be turned off',
+      body: 'Settings → General gains a "Color picker & magnifier" row. Turn it off and the colour readout next to the pointer no longer appears — C to copy, Shift to switch format and the arrow keys to nudge the sample point stop with it. It is on by default, so upgrading changes nothing you were used to.',
     },
     {
       icon: 'layout',
-      title: 'The toolbar steps aside while dragging, and corner handles scale both ways',
-      body: 'The toolbar is not drawn while you drag a selection, drag a handle or pan — it comes back the moment you release, since you are watching the edge it used to cover. The top-right and bottom-left handles are fixed too: dragging them diagonally did nothing before.',
+      title: 'Multi-monitor: toolbar and tray menu stay on the right screen',
+      body: 'When a selection spanned two screens the toolbar was placed against the whole virtual desktop and got cut at the seam; it now sits in the work area of the screen the selection is on, clear of the taskbar. Right-clicking the tray icon on a secondary monitor and opening Settings follow the monitor under the cursor instead of jumping back to the primary one.',
+    },
+    {
+      icon: 'window',
+      title: 'Transparent click-through layers no longer block snapping',
+      body: 'The touch keyboard or a screen recorder can leave a full-screen transparent layer behind — with it open, window snap and control-level snap used to fail and everything hovered highlighted the whole screen. Fully transparent, mouse-transparent layers are now skipped. Also fixed: the Shortcut hints toggle under Settings → General always drew as off.',
     },
   ],
   more: 'Full release notes',

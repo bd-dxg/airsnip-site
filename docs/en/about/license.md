@@ -15,7 +15,7 @@ Every third-party dependency uses a permissive license (MIT / Apache-2.0 / BSD /
 
 <figure class="as-shot">
   <div class="as-window">
-    <img src="/images/about.webp" alt="AirSnip Settings, About page, with version, GPL-3.0 license, a Feedback button, a Site: always free row, project page, third-party licenses entry, version updates with check-on-startup toggle, a support QR code, and a note at the bottom that the software is free" width="722" height="584" loading="lazy" decoding="async" />
+    <img src="/images/about.webp" alt="AirSnip Settings, About page, with version, GPL-3.0 license, a Feedback button, a Site: always free row, project page, third-party licenses entry, the version-update dropdown (off / check and notify / silent background update), a support QR code, and a note at the bottom that the software is free" width="722" height="584" loading="lazy" decoding="async" />
   </div>
   <figcaption>The About page: version, license, the Site: always free row, project page, the third-party license entry, and the author's support link.</figcaption>
 </figure>

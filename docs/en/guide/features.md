@@ -31,6 +31,7 @@ Before you select anything, the colour under the crosshair is shown next to the 
 - With no selection and no object selected, the arrow keys step the sample point pixel by pixel
 - The magnifier blows up the middle 15 rows of pixels 8× with no interpolation, one pixel per cell; the swatch below it is the only place that shows the pixel's true colour, since the crosshair centre covers it
 - The readout dodges the crosshair — bottom-right if there is room, otherwise top-left — and disappears when you switch to a shape tool such as rectangle or arrow
+- It can be turned off with "Color picker & magnifier" under Settings → General (on by default): the readout no longer appears and `C` / `Shift` / the arrow keys stop working with it
 
 ### Shortcut hints {#key-hints}
 
@@ -52,9 +53,9 @@ The number tool is a **badge** whose content has three states: number, check and
 
 <figure class="as-shot">
   <div class="as-window">
-    <img src="/images/general.webp" alt="AirSnip Settings, General page, with start with Windows, press Esc / right-click twice to exit, language (follow system), pin position, double-click selection, window snap and control-level snap, and an Open log folder button for long-shot logs" width="722" height="584" loading="lazy" decoding="async" />
+    <img src="/images/general.webp" alt="AirSnip Settings, General page, with start with Windows, press Esc / right-click twice to exit, language (follow system), pin position, double-click selection, window snap and control-level snap, shortcut hints, color picker and magnifier, and an Open log folder button for long-shot logs" width="722" height="584" loading="lazy" decoding="async" />
   </div>
-  <figcaption>The General page: start with Windows, language, pin position, double-click action, plus window snap and control-level snap.</figcaption>
+  <figcaption>The General page: start with Windows, language, pin position, double-click action, plus window snap, control-level snap, shortcut hints and color picker.</figcaption>
 </figure>
 
 ## Watermark {#watermark}
@@ -121,7 +122,7 @@ The 11th annotation object. Reach it from the watermark slot in the toolbar or w
 - "Open log folder" at the bottom of the General page opens `%TEMP%\airsnip\` so you can attach logs to a long-shot bug report
 - The Shortcuts page has three tabs — Capture / Output / Tools — with 21 entries, all remappable (with conflict detection and IME compatibility); each can be cleared to "unset", and "Reset all" restores every shortcut
 - Default pin position (one toggle: on = screen center, off = original position), what double-clicking empty selection space does (copy / pin), save path template, theme; toggles apply and are written immediately
-- Updates: a silent check at startup with a tray balloon when a version is found; turn off "Check on startup" under About → Version, where you can also update manually
+- Updates: About → Version offers three modes. **Silent background update** (default) checks at startup, downloads and verifies in the background, and swaps the new build in when you quit or next launch (skipped if you are capturing, annotating, pinning or have Settings open). **Check and notify** shows a tray balloon and lets you decide. **Off** leaves only the manual check. A failed download or signature check is silent, and a version that failed once is not retried
 - About page: version, license, the "Site: always free" channel, the third-party component list, the project page, and "Feedback" — one click puts the version, Windows build, display and GPU information on the clipboard (no user name, save paths or screenshot content). The bottom line states the software is free and that third-party purchases should be refunded by the seller
 
 <figure class="as-shot">

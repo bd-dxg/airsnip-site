@@ -15,7 +15,7 @@ AirSnip は **GPL-3.0-only** で公開しています。ソースコードと不
 
 <figure class="as-shot">
   <div class="as-window">
-    <img src="/images/about.webp" alt="AirSnip 設定の「アプリ情報」ページ。バージョン、GPL-3.0 ライセンス、フィードバックボタン、サイト·永久無料の行、プロジェクトページ、サードパーティライセンスへの入口、バージョン更新と起動時の自動チェックのスイッチ、支援用 QR コード、最下部に無料である旨の注記がある" width="722" height="584" loading="lazy" decoding="async" />
+    <img src="/images/about.webp" alt="AirSnip 設定の「アプリ情報」ページ。バージョン、GPL-3.0 ライセンス、フィードバックボタン、サイト·永久無料の行、プロジェクトページ、サードパーティライセンスへの入口、バージョン更新のドロップダウン（オフ / 確認して通知 / バックグラウンドで自動更新）、支援用 QR コード、最下部に無料である旨の注記がある" width="722" height="584" loading="lazy" decoding="async" />
   </div>
   <figcaption>アプリの「アプリ情報」ページ：バージョン、ライセンス、サイト·永久無料の行、プロジェクトページ、サードパーティライセンスへの入口、作者のプロジェクト支援。</figcaption>
 </figure>
