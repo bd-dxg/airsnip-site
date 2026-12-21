@@ -11,24 +11,24 @@ export const release: SiteCopy['release'] = {
   latest: 'Latest',
   changes: [
     {
-      icon: 'update',
-      title: 'Silent background updates',
-      body: 'The update toggle under About → Version becomes a three-way choice: silent background update (default), check and notify, or off. In silent mode the app checks at startup as usual, downloads and verifies in the background, and swaps the new version in when you quit or next launch — never mid-capture, mid-annotation or while a pin is open. A failed download or signature check is dropped quietly. Your old setting carries over.',
-    },
-    {
-      icon: 'toggle',
-      title: 'Colour picker can be turned off',
-      body: 'Settings → General gains a "Color picker & magnifier" row. Turn it off and the colour readout next to the pointer no longer appears — C to copy, Shift to switch format and the arrow keys to nudge the sample point stop with it. It is on by default, so upgrading changes nothing you were used to.',
-    },
-    {
-      icon: 'layout',
-      title: 'Multi-monitor: toolbar and tray menu stay on the right screen',
-      body: 'When a selection spanned two screens the toolbar was placed against the whole virtual desktop and got cut at the seam; it now sits in the work area of the screen the selection is on, clear of the taskbar. Right-clicking the tray icon on a secondary monitor and opening Settings follow the monitor under the cursor instead of jumping back to the primary one.',
-    },
-    {
       icon: 'window',
-      title: 'Transparent click-through layers no longer block snapping',
-      body: 'The touch keyboard or a screen recorder can leave a full-screen transparent layer behind — with it open, window snap and control-level snap used to fail and everything hovered highlighted the whole screen. Fully transparent, mouse-transparent layers are now skipped. Also fixed: the Shortcut hints toggle under Settings → General always drew as off.',
+      title: 'Window snap skips fully transparent layers',
+      body: 'A touch keyboard or a screen recorder can leave a full-screen transparent layer behind; with it open, window snap and control-level snap failed and everything hovered highlighted the whole screen. Fully transparent, mouse-transparent layers are now skipped, while semi-transparent overlays and pinned windows stay as they were. The invisible shadow band around a window edge no longer snaps to a window without the cursor or turns into a 1-pixel selection on click — snapping follows the border you can actually see.',
+    },
+    {
+      icon: 'target',
+      title: 'Control-level snap tightens up',
+      body: 'The candidate box no longer gets stuck at the whole-window level after the mouse stops: when the previous query is invalidated by movement, it re-queries at the current position and settles on whatever control the cursor is over. Off-screen and hidden nodes in a web page are skipped. A hung app no longer blocks control snapping for ten seconds either: a single query waits at most about 0.2 s, falls back to the whole window on timeout, and retries later.',
+    },
+    {
+      icon: 'speed',
+      title: 'Web element snapping is noticeably faster',
+      body: 'Control-level snap now fetches a whole level of children from the accessibility tree in one call instead of querying process by process. During a capture, expanded window element trees are cached (valid 2 seconds, up to 4 windows), so moving around within the same window hits memory and tightens almost instantly.',
+    },
+    {
+      icon: 'size',
+      title: 'Title-bar snap left edge lines up again',
+      body: 'With the cursor on a window title-bar drag area, the candidate box left edge used to cut in to the right of the top-left system icon, narrower than the title bar. The left edge now returns to the window left edge.',
     },
   ],
   more: 'Full release notes',
