@@ -101,8 +101,8 @@ if ($LASTEXITCODE -ne 0) { throw 'pnpm build 未通过' }
 $assetUrl = "https://github.com/$ProductRepo/releases/download/$Tag/airsnip-$Tag-win-x64.zip"
 foreach ($url in @($assetUrl, "https://v4.gh-proxy.org/$assetUrl")) {
   $resp = Invoke-WebRequest -Uri $url -Method Head -MaximumRedirection 5 -UseBasicParsing -TimeoutSec 60
-  $len = $resp.Headers['Content-Length']
-  if ($resp.StatusCode -ne 200 -or [long]$len -ne [long]$zipAsset.size) {
+  $len = @($resp.Headers['Content-Length']) | Select-Object -First 1
+  if ($resp.StatusCode -ne 200 -or -not $len -or [long]$len -ne [long]$zipAsset.size) {
     throw "直链校验失败：$url → $($resp.StatusCode) / $len（应为 $($zipAsset.size)）"
   }
 }
