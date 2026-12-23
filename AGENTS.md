@@ -18,6 +18,8 @@ pnpm exec tsc --noEmit # 类型检查（strict）
 
 ## 发版：必须改的地方
 
+**自动同步**：正常发版不用手工改站点——Dagu 工作流 `airsnip-site-release-sync` 每 15 分钟轮询 `bd-dxg/airsnip` 最新正式 Release，确认该 tag 的「发布」工作流成功（预发布 tag 含 `-` 跳过）后调用 `scripts/release-sync.ps1`，由无头 pi 按 `scripts/release-sync-prompt.md` 改完下面 1–3 项、验下载直链，自动提交并推 `main` 触发部署。手动补跑：`pwsh -NoProfile -File scripts\release-sync.ps1 -Tag vX.Y.Z`。下面仍是自动与人工共用的口径。
+
 **核心坑：`.md` 文件顶部的 frontmatter 是 YAML，构建时不执行 JS。** 写 `link: ${VERSION}` 会原样输出成字符串。只有 `.vue` 文件和 `.md` 里的 `<script setup>` 能读变量——本项目已把版本号收在数据层，所以只有下面几处：
 
 1. `docs/.vitepress/data/site.ts` 的 `VERSION`
