@@ -1,6 +1,9 @@
-# 官网自动同步：检测 AirSnip 最新正式 Release → 用无头 pi 按提示词更新站点 → 验证 → 直接推 main 上线。
-# 由 Dagu 工作流 airsnip-site-release-sync 定时调用，也可手动补跑：pwsh -NoProfile -File scripts\release-sync.ps1 -Tag v1.2.3
-param([string]$Tag = '')
+# 官网自动同步：由发布 tag 的 GitHub Actions「发布」工作流 run 触发，确认成功后用无头 pi 更新站点 → 验证 → 直接推 main 上线。
+# 由 Dagu 工作流 airsnip-site-release-sync 传入 -RunId 调用；手动补跑：pwsh -NoProfile -File scripts\release-sync.ps1 -Tag v1.2.3
+param(
+  [string]$RunId = '',
+  [string]$Tag = ''
+)
 
 $ErrorActionPreference = 'Stop'
 $ProductRepo = 'bd-dxg/airsnip'
@@ -12,23 +15,36 @@ Set-Location $RepoDir
 
 function Write-Step([string]$Text) { Write-Host ""; Write-Host "==== $Text ====" }
 
-# 1. 定位目标版本
-Write-Step '检测最新正式 Release'
-if ($Tag) {
-  $release = gh release view $Tag -R $ProductRepo --json tagName,body,assets | ConvertFrom-Json
+# 1. 看「发布」工作流结果，确定目标 tag
+Write-Step '校验发布工作流结果'
+if ($RunId -and $RunId -notmatch '^\d+$') { throw "RunId 应为纯数字：$RunId" }
+if ($Tag -and $Tag -notmatch '^v\d') { throw "Tag 形如 v1.2.3：$Tag" }
+if ($RunId) {
+  $run = gh run view $RunId -R $ProductRepo --json status,conclusion,workflowName,headBranch,event,url | ConvertFrom-Json
+  if ($LASTEXITCODE -ne 0 -or -not $run) { throw "读取 run $RunId 失败" }
+  Write-Host "run ${RunId}：status=$($run.status) conclusion=$($run.conclusion) workflow=$($run.workflowName) branch=$($run.headBranch) event=$($run.event) url=$($run.url)"
+  if ($run.workflowName -ne '发布' -or $run.event -ne 'push' -or $run.headBranch -notmatch '^v\d') {
+    Write-Host '跳过：该 run 不是 tag 触发的「发布」工作流，不同步官网'
+    exit 0
+  }
+  if ($run.status -ne 'completed' -or $run.conclusion -ne 'success') {
+    throw "「发布」工作流未成功（$($run.status) / $($run.conclusion)）：$($run.url)"
+  }
+  $Tag = $run.headBranch
+} elseif ($Tag) {
+  $runJson = gh run list -R $ProductRepo --workflow release.yml --limit 30 --json headBranch,status,conclusion,url
+  if ($LASTEXITCODE -ne 0) { throw 'gh run list 失败' }
+  $run = ($runJson | ConvertFrom-Json) | Where-Object { $_.headBranch -eq $Tag } | Select-Object -First 1
+  if (-not $run) { throw "找不到 $Tag 的「发布」工作流运行记录" }
+  if ($run.status -ne 'completed' -or $run.conclusion -ne 'success') {
+    throw "$Tag 的「发布」工作流还没成功（$($run.status)/$($run.conclusion)）：$($run.url)"
+  }
+  Write-Host "发布工作流已成功：$($run.url)"
 } else {
-  $release = gh api "repos/$ProductRepo/releases/latest" | ConvertFrom-Json
-  $Tag = $release.tag_name
+  throw '必须提供 -RunId（由 Dagu 工作流传入）或 -Tag（手动补跑）'
 }
-if (-not $Tag) { throw '拿不到 Release tag' }
-if ($Tag -match '-') { Write-Host "最新 Release $Tag 是预发布，不同步官网"; exit 0 }
-if (-not $release.assets) {
-  $release = gh release view $Tag -R $ProductRepo --json tagName,body,assets | ConvertFrom-Json
-}
-$zipAsset = $release.assets | Where-Object { $_.name -eq "airsnip-$Tag-win-x64.zip" } | Select-Object -First 1
-$exeAsset = $release.assets | Where-Object { $_.name -eq "airsnip-$Tag-win-x64.exe" } | Select-Object -First 1
-if (-not $zipAsset -or -not $exeAsset) { throw "Release $Tag 缺少 zip 或 exe 资产" }
-Write-Host "目标版本：$Tag"
+if (-not $Tag) { throw '拿不到目标 tag' }
+if ($Tag -match '-') { Write-Host "tag $Tag 是预发布，不同步官网"; exit 0 }
 
 # 2. 对比 site.ts 当前版本
 $siteTsPath = Join-Path $RepoDir 'docs/.vitepress/data/site.ts'
@@ -39,15 +55,13 @@ if ($current -eq $Tag) { Write-Host "官网已是 $Tag，无需同步"; exit 0 }
 if ([version]($Tag.TrimStart('v')) -le [version]($current.TrimStart('v'))) { Write-Host "官网 $current 不旧于 $Tag，跳过"; exit 0 }
 Write-Host "官网 ${current} → ${Tag}"
 
-# 3. 确认该 tag 的「发布」工作流已成功跑完
-$runJson = gh run list -R $ProductRepo --workflow release.yml --limit 30 --json headBranch,status,conclusion,url
-if ($LASTEXITCODE -ne 0) { throw 'gh run list 失败' }
-$run = ($runJson | ConvertFrom-Json) | Where-Object { $_.headBranch -eq $Tag } | Select-Object -First 1
-if (-not $run) { throw "找不到 $Tag 的「发布」工作流运行记录" }
-if ($run.status -ne 'completed' -or $run.conclusion -ne 'success') {
-  throw "$Tag 的「发布」工作流还没成功（$($run.status)/$($run.conclusion)）：$($run.url)"
-}
-Write-Host "发布工作流已成功：$($run.url)"
+# 3. 读取 Release 资产（发布工作流已成功，Release 与资产应已就绪）
+$release = gh release view $Tag -R $ProductRepo --json tagName,body,assets | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or -not $release) { throw "读取 Release $Tag 失败" }
+$zipAsset = $release.assets | Where-Object { $_.name -eq "airsnip-$Tag-win-x64.zip" } | Select-Object -First 1
+$exeAsset = $release.assets | Where-Object { $_.name -eq "airsnip-$Tag-win-x64.exe" } | Select-Object -First 1
+if (-not $zipAsset -or -not $exeAsset) { throw "Release $Tag 缺少 zip 或 exe 资产" }
+Write-Host "目标版本：$Tag"
 
 # 4. 准备工作区
 Write-Step '准备工作区'
@@ -140,16 +154,16 @@ git branch -D $branch | Out-Host
 
 # 9. 等部署工作流跑完并确认线上
 Write-Step '等待部署上线'
-$runId = ''
+$deployRunId = ''
 for ($i = 0; $i -lt 20; $i++) {
   $list = gh run list -R $SiteRepo --workflow deploy.yml --limit 10 --json databaseId,headSha,status | ConvertFrom-Json
   $match = $list | Where-Object { $_.headSha -eq $sha } | Select-Object -First 1
-  if ($match) { $runId = $match.databaseId; break }
+  if ($match) { $deployRunId = $match.databaseId; break }
   Start-Sleep -Seconds 6
 }
-if (-not $runId) { throw "没找到 $sha 对应的「部署官网」运行记录" }
-gh run watch $runId -R $SiteRepo --exit-status
-if ($LASTEXITCODE -ne 0) { throw "部署工作流 $runId 失败" }
+if (-not $deployRunId) { throw "没找到 $sha 对应的「部署官网」运行记录" }
+gh run watch $deployRunId -R $SiteRepo --exit-status
+if ($LASTEXITCODE -ne 0) { throw "部署工作流 $deployRunId 失败" }
 $liveOk = $false
 for ($i = 0; $i -lt 5; $i++) {
   try {
@@ -159,4 +173,4 @@ for ($i = 0; $i -lt 5; $i++) {
   Start-Sleep -Seconds 10
 }
 if (-not $liveOk) { throw "线上首页仍未出现 $Tag" }
-Write-Host "同步完成：$Tag 已上线（commit $sha，部署 run $runId）"
+Write-Host "同步完成：$Tag 已上线（commit $sha，部署 run $deployRunId）"
