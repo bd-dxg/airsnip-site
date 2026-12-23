@@ -154,6 +154,7 @@ export const shortcuts: SiteCopy['shortcuts'] = [
 
   // Pinned window
   { keys: ['Left drag'], action: 'Move the pin', scope: 'pin' },
+  { keys: ['Space'], action: 'Edit the pin (same as "Edit" in the right-click menu)', scope: 'pin' },
   { keys: ['Wheel'], action: 'Zoom', scope: 'pin' },
   { keys: ['Ctrl', 'Wheel'], action: 'Change opacity', scope: 'pin' },
   { keys: ['Double-click'], action: 'Close the pin (Esc works too)', scope: 'pin' },
