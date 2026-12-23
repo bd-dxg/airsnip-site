@@ -151,6 +151,7 @@ export const shortcuts: SiteCopy['shortcuts'] = [
 
   // ピンウィンドウ
   { keys: ['左ドラッグ'], action: 'ピンを移動', scope: 'pin' },
+  { keys: ['スペース'], action: 'ピンを編集（右クリックメニューの「編集」も同じ）', scope: 'pin' },
   { keys: ['ホイール'], action: '拡大縮小', scope: 'pin' },
   { keys: ['Ctrl', 'ホイール'], action: '透明度を調整', scope: 'pin' },
   { keys: ['ダブルクリック'], action: 'ピンを閉じる（Esc も同じ）', scope: 'pin' },

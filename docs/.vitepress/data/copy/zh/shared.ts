@@ -137,6 +137,7 @@ export const shortcuts: SiteCopy['shortcuts'] = [
 
   // 贴图窗口
   { keys: ['左键拖动'], action: '移动贴图', scope: 'pin' },
+  { keys: ['空格'], action: '编辑贴图（右键菜单「编辑」同效）', scope: 'pin' },
   { keys: ['滚轮'], action: '缩放', scope: 'pin' },
   { keys: ['Ctrl', '滚轮'], action: '调整透明度', scope: 'pin' },
   { keys: ['双击'], action: '关闭贴图（Esc 同效）', scope: 'pin' },

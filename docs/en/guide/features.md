@@ -39,7 +39,7 @@ Press the capture hotkey and, before you start dragging, the bottom-left corner 
 
 - Key names come from your settings, so rebinding changes the hints; a key you cleared drops its whole row
 - Only keys with an immediate effect are listed — `Enter`, `Ctrl+S`, `F3` and long shots all need a selection first, so they are not shown here
-- Hovering the hints hides them and moving away brings them right back; they go away once you start selecting and return when you cancel the selection, and they never appear in pin editing mode
+- Hovering the hints hides them and moving away brings them right back; they go away once you start selecting and return when you cancel the selection; in pin editing mode this list is replaced by a separate panel in the bottom-left corner showing save / undo / cancel
 
 ## Annotate {#annotate}
 
@@ -73,7 +73,8 @@ The 11th annotation object. Reach it from the watermark slot in the toolbar or w
 ## Second-pass editing {#edit}
 
 - A selected object shows a bounding box and eight handles: drag to move, drag a corner to resize (`Shift` keeps the ratio)
-- To move an existing annotation while a drawing tool is active: hold `Ctrl` and drag the object itself, or drag the edge of its bounding box; in move mode just drag
+- `Ctrl` + drag an existing annotation = drag out a copy (works in both move and drawing mode): the original stays in place, the copy follows the pointer, and on release it is selected and brought to the top; one `Ctrl+Z` undoes it. Number / badge copies keep their original number. Pressing `Ctrl` without dragging only selects the original; watermarks are not copied and Ctrl-dragging a watermark still moves it; while holding `Ctrl` over a copyable object, the cursor becomes a copy cursor (arrow + plus)
+- To move an existing annotation: press `V` to go back to move mode and drag, or drag the edge of its bounding box (without `Ctrl`), or nudge with the arrow keys. In drawing mode, holding `Ctrl` and dragging the object or its box edge now copies instead of moving; resize handles, corner handles, endpoints and other handles keep their usual editing behaviour
 - Moving the selection (drag or arrow keys) takes the annotations with it; resizing by a handle only changes the crop area
 - With an object selected, `Del` / `Backspace` deletes only that annotation and `Ctrl+Z` brings it back in one step, without undoing anything else
 - Color and fill apply to the selected object immediately; stroke width / blur strength / font size use the wheel
@@ -109,6 +110,8 @@ The 11th annotation object. Reach it from the watermark slot in the toolbar or w
 
 - `F3` pins the selection (annotations included) to the screen
 - Drag to move, wheel to zoom, `Ctrl`+wheel for opacity, a 1 px blue border, right-click menu
+- Editing a pin: press `Space` on the pin, or choose "Edit" from the right-click menu, to annotate it in place in the pin window. Press `Enter`, `Space`, or double-click inside the selection to write the changes back to that pin (double-click always saves here, regardless of the "double-click inside selection" setting); `Esc` or right-click cancels editing and leaves the pin as it was
+- While editing, a hint panel appears in the bottom-left corner of the screen listing "Enter / Space / Double-click: Save to pin", "Ctrl+Z: Undo" and "Esc: Cancel edit"; it follows the "Shortcut hints" toggle and disappears when that is off, without affecting the keys themselves
 - Up to 20 pins, all closable at once
 
 ## Settings {#settings}
@@ -118,7 +121,7 @@ The 11th annotation object. Reach it from the watermark slot in the toolbar or w
 - Appearance: light / dark / follow system, plus a UI scale of auto or a fixed 100%–200% step, applied everywhere (settings panel, overlay toolbar, pinned windows)
 - The Toolbar page: 25 elements toggled one by one (move + 11 tools, 3 color slots, fill / stroke / undo / redo / font row, pin / long shot, copy / quick save / save), with group headers toggling a whole group; hiding only affects drawing — shortcuts and output still work, so `Ctrl+S` still saves with the save button hidden
 - Start with Windows, "press Esc / right-click twice to exit", window snap and control-level snap (all on by default; turning them off restores the old behaviour)
-- "Shortcut hints" (on by default): turning it off stops the bottom-left list of keys you can press yet; the keys themselves keep working
+- "Shortcut hints" (on by default): turning it off stops the bottom-left list of keys you can press yet and also turns off the hint panel shown while editing a pin; the keys themselves keep working
 - "Open log folder" at the bottom of the General page opens `%TEMP%\airsnip\` so you can attach logs to a long-shot bug report
 - The Shortcuts page has three tabs — Capture / Output / Tools — with 21 entries, all remappable (with conflict detection and IME compatibility); each can be cleared to "unset", and "Reset all" restores every shortcut
 - Default pin position (one toggle: on = screen center, off = original position), what double-clicking empty selection space does (copy / pin), save path template, theme; toggles apply and are written immediately
