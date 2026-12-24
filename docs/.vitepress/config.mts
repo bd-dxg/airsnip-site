@@ -37,7 +37,6 @@ export default defineConfig({
   title: zh.siteTitle,
   description: zh.description,
   base,
-  cleanUrls: true,
   lastUpdated: true,
   appearance: false,
   head,
