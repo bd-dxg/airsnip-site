@@ -45,6 +45,10 @@ if ($RunId) {
 }
 if (-not $Tag) { throw '拿不到目标 tag' }
 if ($Tag -match '-') { Write-Host "tag $Tag 是预发布，不同步官网"; exit 0 }
+# 保险：tag 不带 `-`、但 Release 被手动标为 pre-release 时同样不同步官网
+$isPreRelease = gh release view $Tag -R $ProductRepo --json isPrerelease --jq '.isPrerelease' 2>$null
+if ($LASTEXITCODE -ne 0) { throw "读取 Release $Tag 失败，无法确认是否预发布" }
+if ($isPreRelease -eq 'true') { Write-Host "Release $Tag 标为预发布（isPrerelease），不同步官网"; exit 0 }
 
 # 2. 对比 site.ts 当前版本
 $siteTsPath = Join-Path $RepoDir 'docs/.vitepress/data/site.ts'
